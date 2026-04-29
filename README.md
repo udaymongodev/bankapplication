@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Banking Web Application
 
-## Getting Started
+Production-ready banking application built with Next.js App Router, TypeScript, Tailwind CSS, reusable ShadCN-style UI components, MongoDB + Mongoose, and JWT authentication.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Frontend: Next.js (App Router), TypeScript, Tailwind CSS
+- UI Components: Reusable component library under `components/ui`
+- Backend: Next.js route handlers (`app/api/**`)
+- Database: MongoDB + Mongoose
+- Auth: JWT + HttpOnly cookie
+- Validation: Zod
+
+## Features Implemented
+
+- User registration/login/logout
+- Password hashing with bcrypt
+- JWT-based auth and protected routes via `proxy.ts`
+- Dashboard (profile, total balance, recent transactions)
+- Account creation (savings/current) and account listing
+- Deposit/withdraw/transfer with negative-balance protection
+- Transaction history with pagination + search/filter
+- Admin panel for:
+  - viewing all users
+  - viewing all accounts
+  - viewing transactions
+  - freezing/unfreezing accounts
+- Modular architecture (`models`, `services`, `controllers`)
+- Input validation and consistent API responses
+
+## Pages
+
+- `/login`
+- `/register`
+- `/dashboard`
+- `/accounts`
+- `/transactions`
+- `/admin`
+
+## API Endpoints
+
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/auth/me`
+- `GET /api/accounts`
+- `POST /api/accounts`
+- `GET /api/transactions`
+- `POST /api/transactions`
+- `GET /api/admin`
+- `GET /api/admin/users`
+- `GET /api/admin/accounts`
+- `PATCH /api/admin/accounts/freeze`
+
+## Folder Structure
+
+```text
+app/
+  api/
+    auth/{register,login,logout,me}/route.ts
+    accounts/route.ts
+    transactions/route.ts
+    admin/{route.ts,users/route.ts,accounts/route.ts,accounts/freeze/route.ts}
+  login/page.tsx
+  register/page.tsx
+  dashboard/page.tsx
+  accounts/page.tsx
+  transactions/page.tsx
+  admin/page.tsx
+components/
+  app-shell.tsx
+  logout-button.tsx
+  ui/{button,input,card,select,textarea}.tsx
+controllers/
+lib/
+models/
+services/
+validators/
+types/
+scripts/seed.mjs
+proxy.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.example .env.local
+```
 
-## Learn More
+Example values:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/banking_app
+JWT_SECRET=replace-with-a-strong-secret
+JWT_EXPIRES_IN=1d
+NEXT_PUBLIC_APP_NAME=Banking Web App
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Database Schema (Mongoose Models)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `User`
+  - `name`, `email` (unique), `password`, `role` (`user|admin`)
+- `Account`
+  - `userId`, `accountNumber` (unique), `accountType`, `balance`, `isFrozen`
+- `Transaction`
+  - `accountId`, `toAccountId`, `type`, `amount`, `status`, `description`
 
-## Deploy on Vercel
+## Setup Instructions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Configure environment:
+   - create `.env.local` from `.env.example`
+   - update `MONGODB_URI` and `JWT_SECRET`
+3. Seed dummy data:
+   ```bash
+   npm run seed
+   ```
+4. Run development server:
+   ```bash
+   npm run dev
+   ```
+5. Open [http://localhost:3000](http://localhost:3000)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Dummy Data Credentials
+
+After seeding:
+
+- Admin: `admin@bank.com` / `admin123`
+- User: `john@bank.com` / `user1234`
+
+## Production Check
+
+- Lint: `npm run lint`
+- Build: `npm run build`
+"# bankapplication" 
